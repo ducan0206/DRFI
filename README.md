@@ -1,84 +1,82 @@
-﻿# DRFI Salient Object Detection
+# DRFI Salient Object Detection
 
-## I. Yêu c?u h? th?ng (Prerequisites)
+## I. Yêu cầu hệ thống (Prerequisites)
 
-1. **Visual Studio 2019 ho?c 2022** v?i workload **Desktop development with C++**.
-2. **OpenCV** phiên b?n **3.x ho?c 4.x**.
-3. **Python 3.x** (dùng ?? ch?y script ?ánh giá) v?i các th? vi?n:
-
-   * `opencv-python`
-   * `scikit-learn`
-   * `matplotlib`
-   * `tqdm`
+1. **Visual Studio 2019 hoặc 2022** với workload **Desktop development with C++**.
+2. **OpenCV** phiên bản **3.x hoặc 4.x**.
+3. **Python 3.x** (dùng để chạy script đánh giá) với các thư viện:
+   - `opencv-python`
+   - `scikit-learn`
+   - `matplotlib`
+   - `tqdm`
 
 ---
 
-## II. C?u trúc th? m?c n?p bài
+## II. Cấu trúc thư mục nộp bài
 
 ```text
 .
-??? Source/                 # Mã ngu?n C++
-?   ??? MainDRFI.cpp        # File chính x? lý logic
-?   ??? SalDRFI.cpp/.h      # Thu?t toán DRFI
-?   ??? DRFI_App.sln        # Visual Studio Solution
-?   ??? ...
-??? Model/
-?   ??? drfiModelCpp.data   # Model ?ã hu?n luy?n (B?T BU?C)
-??? Scripts/
-?   ??? evaluation_full.py  # Script Python ?ánh giá
-??? README.md               # File h??ng d?n này
+├── Source/                 # Mã nguồn C++
+│   ├── MainDRFI.cpp        # File chính xử lý logic
+│   ├── SalDRFI.cpp/.h      # Thuật toán DRFI
+│   ├── DRFI_App.sln        # Visual Studio Solution
+│   └── ...
+├── Model/
+│   └── drfiModelCpp.data   # Model đã huấn luyện (BẮT BUỘC)
+├── Scripts/
+│   └── evaluation_full.py  # Script Python đánh giá
+└── README.md               # File hướng dẫn này
+
 ```
 
 ---
 
-## III. H??ng d?n build ch??ng trình (Quan tr?ng)
+## III. Hướng dẫn build chương trình (Quan trọng)
 
-Do ???ng d?n cài ??t **OpenCV** trên m?i máy có th? khác nhau, gi?ng viên vui lòng c?u hình l?i ???ng d?n th? vi?n tr??c khi build.
+Do đường dẫn cài đặt **OpenCV** trên mỗi máy có thể khác nhau, giảng viên/người dùng cần cấu hình lại đường dẫn thư viện trước khi build.
 
-### B??c 1: M? project
+### Bước 1: Mở project
 
-* M? file `Source/DRFI_App.sln` b?ng **Visual Studio**.
+- Mở file `Source/DRFI_App.sln` bằng **Visual Studio**.
 
-### B??c 2: C?u hình OpenCV
+### Bước 2: Cấu hình OpenCV
 
-* Chu?t ph?i vào project **DRFI_App** ? **Properties**.
-* ??m b?o:
+- Chuột phải vào project **DRFI_App** → **Properties**.
+- Đảm bảo:
+  - **Configuration:** `Debug` hoặc `Release`
+  - **Platform:** `x64`
 
-  * **Configuration:** `Debug` ho?c `Release`
-  * **Platform:** `x64`
+Cấu hình các mục sau:
 
-C?u hình các m?c sau:
-
-* **C/C++ ? General ? Additional Include Directories**
-
+- **C/C++ → General → Additional Include Directories**
   ```text
   C:\opencv\build\include
   ```
 
-* **Linker ? General ? Additional Library Directories**
+* **Linker -> General -> Additional Library Directories**
 
   ```text
   C:\opencv\build\x64\vc15\lib
   ```
 
-* **Linker ? Input ? Additional Dependencies**
+* **Linker -> Input -> Additional Dependencies**
 
-  Ki?m tra tên file `.lib` phù h?p v?i phiên b?n OpenCV ?ang dùng. Ví d?:
+  Kiểm tra tên file `.lib` phù hợp với phiên bản OpenCV đang dùng, ví dụ:
 
   ```text
   opencv_world450d.lib   (Debug)
   ```
 
-### B??c 3: Build
+### Bước 3: Build
 
-* Nh?n **F7** ho?c **Build ? Build Solution**.
+* Nhấn **F7** hoặc **Build -> Build Solution**.
 * File `.exe` s? ???c t?o t?i:
 
 ```text
 x64/Debug/
 ```
 
-ho?c
+hoặc
 
 ```text
 x64/Release/
@@ -86,65 +84,65 @@ x64/Release/
 
 ---
 
-## IV. Cài ??t môi tr??ng ch?y (Setup)
+## IV. Cài đặt môi trường chạy (Setup)
 
-?? ch??ng trình ch?y không l?i, c?n th?c hi?n **2 b??c copy file** sau:
+Để chương trình chạy không lỗi, cần thực hiện 2 bước copy file sau:
 
 ### 1. Copy file model
 
-* Vào th? m?c `Model/`.
+* Vào thư mục `Model/`.
 * Copy file:
 
   ```text
   drfiModelCpp.data
   ```
-* Dán vào **th? m?c ch?a file `.exe`** (ví d? `x64/Debug/`).
+* Dán vào **thư mục chứa file `.exe`** (ví dụ `x64/Debug/`).
 
-*N?u thi?u s? báo l?i:*
+Nếu thiếu sẽ báo lỗi:
 
 > `LOI: Khong tim thay file model...`
 
 ### 2. Copy file DLL OpenCV
 
-* Vào th? m?c cài ??t OpenCV, th??ng là:
+* Vào thư mục cài đặt OpenCV, thường là:
 
   ```text
   C:\opencv\build\x64\vc15\bin
   ```
-* Copy file `.dll` t??ng ?ng, ví d?:
+* Copy file `.dll` ví dụ:
 
   ```text
   opencv_world450d.dll
   ```
-* Dán vào cùng th? m?c ch?a file `.exe`.
+* Dán vào cùng thư mục chứa file `.exe`.
 
-*N?u thi?u s? báo l?i:*
+*Nếu thiếu sẽ báo lỗi:*
 
 > `The code execution cannot proceed because opencv_world...dll was not found.`
 
 ---
 
-## V. H??ng d?n ch?y demo (Running)
+## V. Hướng dẫn chạy demo (Running)
 
-Ch??ng trình h? tr? ch?y qua **Command Line** ?? x? lý dataset.
+Chương trình hỗ trợ chạy qua **Command Line** để xử lý dataset.
 
-### B??c 1
+### Bước 1
 
-* M? th? m?c ch?a file `.exe` (ví d? `x64/Debug`).
+* Mở thư mục chứa file `.exe` (ví dụ `x64/Debug`).
 
-### B??c 2
+### Bước 2
 
-* M? cmd t?i th? m?c ch?a file th?c thi.
+* Mở Command Prompt tại thư mục này.
 
-### B??c 3
+### Bước 3
 
-Ch?y ch??ng trình theo cú pháp:
+Chạy chương trình theo cú pháp:
 
 ```bash
 DRFI_App.exe "<Duong_dan_toi_thu_muc_Dataset>"
 ```
 
-**Ví d?:**
+**Ví dụ:**
 
 ```bash
 DRFI_App.exe "D:/Data/rgb_dataset/DUT-OMRON"
@@ -154,43 +152,42 @@ DRFI_App.exe "D:/Data/rgb_dataset/DUT-OMRON"
 DRFI_App.exe "D:/Data/rgb_dataset/SOD"
 ```
 
-**L?u ý:**
+**Lưu ý:**
 
-* Ch??ng trình s? t? ??ng t?o th? m?c k?t qu? ? t?i th? m?c ch?a file th?c thi (ví d? `Result_DUT-OMRON`).
-* K?t qu? là ?nh **Saliency Map** v?i h?u t? `_res.png`.
+* Chương trình sẽ tự động tạo thư mục kết quả tại thư mục chứa file thực thi (ví dụ `Result_DUT-OMRON`).
+* Kết quả là ảnh **Saliency Map** với hậu tố `_res.png`.
 
 ---
 
-## VI. H??ng d?n ?ánh giá (Metrics)
+## VI. Hướng dẫn đánh giá (Metrics)
 
-S? d?ng script Python ?? tính **MAE, F-measure, AUC** và v? bi?u ??.
+Sử dụng script Python để tính **MAE, F-measure, AUC** và vẽ biểu đồ.
 
-### B??c 1: Cài ??t th? vi?n Python
+### Bước 1: Cài đặt thư viện Python
 
 ```bash
 pip install opencv-python scikit-learn matplotlib tqdm
 ```
 
-### B??c 2: C?u hình script
+### Bước 2: Cấu hình script
 
-* M? file `Scripts/evaluation_full.py`.
-* Tìm ph?n **CAU HINH DUONG DAN**.
-* S?a:
+* Mở file `Scripts/evaluation_full.py`.
+* Tìm phần **CẤU HÌNH ĐƯỜNG DẪN**.
+* Sửa:
 
-  * `path_pred` ? th? m?c k?t qu? (`Result_...`)
-  * `path_gt` ? th? m?c Ground Truth c?a dataset
+  * `path_pred` → thư mục kết quả (`Result_...`)
+  * `path_gt` → thư mục Ground Truth của dataset
 
-### B??c 3: Ch?y ?ánh giá
+### Bước 3: Chạy đánh giá
 
 ```bash
 python evaluation_full.py
 ```
 
-K?t qu?:
+Kết quả:
 
-* Hi?n th? các ch? s? ?ánh giá trên màn hình.
-* L?u bi?u ?? **PR / ROC** vào th? m?c k?t qu?.
+* Hiển thị các chỉ số đánh giá trên màn hình
+* Lưu biểu đồ PR / ROC vào thư mục kết quả
 
 ---
-
 
